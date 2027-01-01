@@ -1,0 +1,401 @@
+/* Rajwada: the guest reply (RSVP), framed by the palace's own carved window, between the kathputli and the
+   ending board (js/rsvp.js). Everything carved is measured from --aw, the window's width. */
+
+/* Like its neighbours, it waits for the finale's maroon wash (app.js). */
+.finale.is-armed:not([data-washed]) .rj-rsvp {
+  visibility: hidden;
+}
+
+.rj-rsvp {
+  --aw: min(88vw, 400px);
+  --ink: #6a1e20;
+  --gold: #b9852e;
+  --gold-l: #e8c36b;
+  position: relative;
+  padding: clamp(64px, 16vw, 120px) 0 clamp(72px, 17vw, 128px);
+  overflow: hidden;
+  background: radial-gradient(70% 45% at 50% 55%, #fff6e8, var(--sand) 75%);
+  /* as the ending's: no hairline of the dark wash where two parts meet at a fractional pixel */
+  box-shadow: 0 -1px 0 var(--sand), 0 1px 0 var(--sand);
+  text-align: center;
+}
+
+/* --- the window ------------------------------------------------------------ */
+.rj-rsvp__card {
+  position: relative;
+  width: var(--aw);
+  margin: 0 auto;
+  background: linear-gradient(#fffaf2, #fdf1df);
+}
+/* The opening's arch (media/rsvp-arch.webp, 724 x 2172: hero_m-arch.webp without its bits of sky, the pillars plain
+   to the foot), hung from the top at the card's width, a hair wider so that no edge shows; its pillars run down
+   behind the sill, whatever the card's height. Only a card more than three times as tall as it is wide would pass
+   the picture's foot: there the pillars go on in plain stone. */
+.rj-rsvp__arch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #e09a70, #f0ae82 36%, #fcdbb3 46%, #fdeccb) 0 calc(var(--aw) * 2.99) / calc(var(--aw) * 0.038) 100% no-repeat,
+    linear-gradient(270deg, #d68150, #f0a57a 45%, #f4b088) 100% calc(var(--aw) * 2.99) / calc(var(--aw) * 0.0315) 100% no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(92, 52, 20, 0.22));
+}
+.rj-rsvp__arch img {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: calc(100% + 2px);
+  max-width: none;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* the stone sill it stands on */
+.rj-rsvp__card::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  left: -5%;
+  right: -5%;
+  bottom: -12px;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(#f6d3ab, #e0a978 55%, #c98c5c);
+  box-shadow: 0 8px 14px rgba(92, 52, 20, 0.25), inset 0 2px 0 rgba(255, 240, 220, 0.6);
+}
+.rj-rsvp__sheet {
+  position: relative;
+  padding: calc(var(--aw) * 0.222) calc(var(--aw) * 28 / 724 + 20px) 34px;
+}
+.rj-rsvp__sheet>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- words ------------------------------------------------------------------ */
+/* kept clear of the carving: the arch is narrowest at its top */
+.rj-rsvp__top {
+  max-width: calc(var(--aw) * 0.56);
+  margin: 0 auto;
+  color: #9a6b2a;
+  font-family: var(--font-serif);
+  font-size: clamp(13px, 3.4vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+}
+.rj-rsvp__title {
+  max-width: calc(var(--aw) * 0.72);
+  margin: 4px auto 0;
+  color: var(--ink);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: calc(var(--aw) * 0.0885);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.rj-rsvp__divider {
+  display: block;
+  width: calc(var(--aw) * 0.58);
+  height: auto;
+  margin: 8px auto 0;
+}
+.rj-rsvp__sub {
+  max-width: calc(var(--aw) * 0.74);
+  margin: 8px auto 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 4.5vw, 20px);
+  font-style: italic;
+  line-height: 1.35;
+  opacity: 0.88;
+  text-wrap: balance;
+}
+
+/* --- the form ---------------------------------------------------------------- */
+.rj-rsvp__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+  text-align: left;
+}
+.rj-rsvp__form[hidden],
+.rj-rsvp__count[hidden] {
+  display: none;
+}
+.rj-rsvp__in {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 10px 4px 8px;
+  border: 0;
+  border-bottom: 1.5px solid rgba(127, 0, 51, 0.32);
+  border-radius: 0;
+  background: transparent;
+  color: #3b0a12;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.35;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.rj-rsvp__in::placeholder {
+  color: rgba(106, 30, 32, 0.6);
+  opacity: 1;
+}
+.rj-rsvp__in:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+/* a name the phone fills in by itself keeps the card's own colours */
+.rj-rsvp__in:-webkit-autofill {
+  box-shadow: inset 0 0 0 60px #fff6e8;
+  -webkit-text-fill-color: #3b0a12;
+}
+textarea.rj-rsvp__in {
+  min-height: 66px;
+  resize: none;
+}
+/* side by side; one under the other where bigger words need the room */
+.rj-rsvp__pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.rj-rsvp__opt {
+  position: relative;
+  display: block;
+  flex: 1 1 calc(50% - 5px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rj-rsvp__opt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.rj-rsvp__opt span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 52px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--gold);
+  border-radius: 28px;
+  background: rgba(255, 250, 240, 0.65);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+.rj-rsvp__opt input:checked+span {
+  background: #7f0033;
+  color: #f6e2b3;
+  box-shadow: inset 0 0 0 2px #7f0033, inset 0 0 0 3.5px var(--gold-l);
+}
+.rj-rsvp__opt:active span {
+  transform: scale(0.97);
+}
+.rj-rsvp__opt input:focus-visible+span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.rj-rsvp__count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 600;
+}
+.rj-rsvp__guests {
+  flex: 1 1 4em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.rj-rsvp__step {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.rj-rsvp__step button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: #fff8ec;
+  color: #7f0033;
+  font: 600 22px/1 Georgia, serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.rj-rsvp__step button:active {
+  background: #f9e7c8;
+}
+.rj-rsvp__step output {
+  min-width: 1.5em;
+  color: #4a0a14;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  text-align: center;
+}
+.rj-rsvp__err {
+  margin: 0;
+  color: #a3122a;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+.rj-rsvp__send {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 4px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #92103f, #6a0029);
+  color: #f6e2b3;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 2px #6a0029, inset 0 0 0 3.5px var(--gold-l), 0 8px 18px rgba(74, 10, 20, 0.22);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.rj-rsvp__send:active {
+  transform: translateY(1px) scale(0.99);
+}
+.rj-rsvp__step button:focus-visible,
+.rj-rsvp__send:focus-visible,
+.rj-rsvp__again:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+/* while a reply is on its way: the button keeps its own words, with a "…" after them */
+.rj-rsvp.is-busy .rj-rsvp__send {
+  opacity: 0.75;
+  cursor: wait;
+}
+.rj-rsvp.is-busy .rj-rsvp__send::after {
+  content: '…';
+}
+
+/* --- after sending ------------------------------------------------------------ */
+.rj-rsvp__done {
+  padding: 18px 0 6px;
+}
+.rj-rsvp__done[hidden] {
+  display: none;
+}
+.rj-rsvp__thanks {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(28px, 7.6vw, 38px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.rj-rsvp__line {
+  max-width: 20em;
+  margin: 8px auto 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.rj-rsvp__again {
+  margin-top: 16px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--gold);
+  border-radius: 24px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rj-rsvp.is-sent .rj-rsvp__done>* {
+  animation: rj-rise 0.7s 0.1s both;
+}
+@keyframes rj-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* rose petals falling inside the window on a "yes": over the words, behind the carving */
+.rj-rsvp__sheet>.rj-rsvp__petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rj-petal {
+  position: absolute;
+  top: -40px;
+  width: 22px;
+  height: auto;
+  animation: rj-fall 3s ease-in both;
+}
+@keyframes rj-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), 560px) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rj-rsvp * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
