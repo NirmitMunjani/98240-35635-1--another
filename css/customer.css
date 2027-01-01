@@ -34,6 +34,8 @@ html body :is(.hero__first, .hero__amp, .family__first, .family__honorific, .fam
 .celebration__line { font-size: 8cqw; line-height: 1.25; }
 .celebration__label { font-size: 5cqw; }
 .celebration__name { font-size: 9cqw; font-weight: 700; }
+/* computers: the board is wide and low, so the words are smaller against its width */
+@media (orientation: landscape) { .celebration__line { font-size: 4.3cqw; } .celebration__label { font-size: 2.5cqw; } .celebration__name { font-size: 5cqw; } }
 
 .finale.is-armed:not([data-washed]) :is(.vs-steps, .vs-kin) { visibility: hidden; }
 .vs-title { margin: 0; color: #6a1e20; font-family: var(--gu); font-size: clamp(32px, 8.6vw, 52px); font-weight: 700; line-height: 1.2; }
